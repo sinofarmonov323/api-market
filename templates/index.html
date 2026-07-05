@@ -206,6 +206,15 @@
             line-height: 1.6;
         }
 
+        #api-docs {
+            padding: 10px;
+            background: green;
+            color: white;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 3px 3px 0 grey;
+        }
+
         @media (max-width: 820px) {
             .nav {
                 width: min(100% - 28px, 1120px);
@@ -242,36 +251,22 @@
         <section class="hero" aria-labelledby="hero-title">
             <h1 id="hero-title">
                 API Market
-                <span class="subtitle">Build Your App simple and fast</span>
+                <span class="subtitle">Just APIs</span>
             </h1>
             <p class="api-count-note">There are over 400+ APIs for now</p>
         </section>
 
         <section class="api-grid" aria-label="Available APIs">
-            <article class="api-card">
-                <h2 class="api-name">Vision Intelligence API</h2>
-                <p class="api-description">Analyze images, detect objects, and generate useful tags for app content.</p>
-            </article>
-            <article class="api-card">
-                <h2 class="api-name">Global Payments API</h2>
-                <p class="api-description">Accept cards, wallets, and local payments with simple checkout tools.</p>
-            </article>
-            <article class="api-card">
-                <h2 class="api-name">Message Stream API</h2>
-                <p class="api-description">Send transactional email, SMS, and push notifications from one endpoint.</p>
-            </article>
-            <article class="api-card">
-                <h2 class="api-name">Map Places API</h2>
-                <p class="api-description">Search places, show addresses, and add location data to your product.</p>
-            </article>
-            <article class="api-card">
-                <h2 class="api-name">Weather Data API</h2>
-                <p class="api-description">Get current weather, forecasts, and historical climate data worldwide.</p>
-            </article>
-            <article class="api-card">
-                <h2 class="api-name">Text Automation API</h2>
-                <p class="api-description">Summarize, classify, translate, and process text for customer workflows.</p>
-            </article>
+            {% for api in apis %}
+                <article class="api-card">
+                    <h2 class="api-name">{{ api.title }}</h2>
+                    <p class="api-description">{{ api.desc }}</p>
+                    <br>
+                    <div id="api-docs">
+                        <a href="{% url 'apidocs' api.hidden_name %}">Qo'llanma</a>
+                    </div>
+                </article>
+            {% endfor %}
         </section>
     </main>
 </body>
