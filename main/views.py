@@ -1,27 +1,28 @@
 from django.shortcuts import render
+from django.http import Http404
 
-# Create your views here.
+from .models import API
 
-apis = {"apis": [
-    {
-        'title': "Kino Topuvchi API",
-        "desc": "O'zbekga dublaj qilingan xorij va o'zbek kinolarini topib beradi",
-        "hidden_name": "moviefinderapi"
-    },
-    {
-        "title": "Instagramdan Video Yuklovchi API",
-        "desc": "Instagram Ijtimoiy tarmog'idan video va rasmlar yuklab beradi",
-        "hidden_name": "instaapi"
-    }
-]}
 
 def HomePage(request):
-    return render(request, "index.html", context=apis)
+    apis = API.objects.all()
+    return render(request, "index.html", context={"apis": apis})
 
-def APIDocsAPIPage(request, hdnm):
-    requested_api = {}
-    for api in apis['apis']:
-        if api['hidden_name'] == hdnm:
-            requested_api = {'api': {"title": api['title'], "desc": api['desc'], "hiddne_name": api['hidden_name']}}
-    print(requested_api)
-    return render(request, "apidocs.html", context=requested_api)
+
+def APIDocsAPIPage(request, hidden_name):
+    api = API.objects.filter(hidden_name=hidden_name).first()
+    if api is None:
+        raise Http404("API not found")
+
+    docs = api.docs.first()
+    endpoints = docs.endpoints.all() if docs else []
+
+    return render(
+        request,
+        "apidocs.html",
+        context={
+            "docs": docs,
+            "api": api,
+            "endpoints": endpoints,
+        },
+    )

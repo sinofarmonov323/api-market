@@ -1,22 +1,9 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ api.title }}</title>
-</head>
-<body>
-    <h1>{{ api.title }}</h1>
-    {{ api.desc }}
-</body>
-</html> -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ api_title }}</title>
+    <title>{{ api.name }}</title>
     <style>
         * {
             margin: 0;
@@ -95,15 +82,18 @@
         }
 
         .code-block {
-            background: #1f1f1f;
-            color: #0f0;
-            padding: 12px;
-            border-radius: 4px;
+            background: black;
+            color: white;
+            padding: 16px;
+            border-radius: 6px;
             overflow-x: auto;
             margin: 12px 0;
-            font-family: monospace;
-            font-size: 0.85rem;
-            line-height: 1.4;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre;
+            border: 1px solid #e5e7eb;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
         }
 
         .info {
@@ -122,93 +112,60 @@
 <body>
     <div class="container">
         <header>
-            <h1>{{ title }}</h1>
-            <p>Simple API for searching movies</p>
+            <h1>{{ api.name }}</h1>
+            <p>{{ api.description }}</p>
         </header>
 
         <section>
-            <h2>Base URL</h2>
+            <h2>API Manzili</h2>
             <div class="info">
-                <strong>https://api.moviefinder.local/v1</strong>
+                <strong>{% if docs %}{{ docs.base_url }}{% else %}Base URL not provided{% endif %}</strong>
             </div>
         </section>
 
         <section>
-            <h2>Authentication</h2>
-            <p>Include your API key in the Authorization header:</p>
-            <div class="endpoint">Authorization: Bearer YOUR_API_KEY</div>
-        </section>
+            <h2>Sahifalar</h2>
+            {% for endpoint in endpoints %}
+                <h3 style="font-size: 1rem; color: #333; margin: 15px 0 8px 0;">{{ endpoint.name }}</h3>
+                <div class="endpoint">{{ endpoint.method }} {{ endpoint.path }}</div>
 
-        <section>
-            <h2>Endpoints</h2>
-            
-            <h3 style="font-size: 1rem; color: #333; margin: 15px 0 8px 0;">Search Movies</h3>
-            <div class="endpoint">GET /movies/search?q=<em>query</em></div>
-            
-            <p><strong>Query Parameters:</strong></p>
-            <table>
-                <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
-                    <th>Description</th>
-                </tr>
-                <tr>
-                    <td>q</td>
-                    <td>string</td>
-                    <td>Search query (required)</td>
-                </tr>
-                <tr>
-                    <td>limit</td>
-                    <td>integer</td>
-                    <td>Results per page (default: 10)</td>
-                </tr>
-                <tr>
-                    <td>page</td>
-                    <td>integer</td>
-                    <td>Page number (default: 1)</td>
-                </tr>
-            </table>
+                <p><strong>Parameterlar:</strong></p>
+                {% if endpoint.params.all %}
+                    <table>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                        {% for param in endpoint.params.all %}
+                            <tr>
+                                <td>{{ param.param }}</td>
+                                <td>{{ param.type }}</td>
+                                <td>{{ param.desc }}</td>
+                            </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p>Bu endpoint uchun parametrlar yo‘q.</p>
+                {% endif %}
 
-            <p><strong>Response:</strong></p>
-            <div class="code-block">{
-  "success": true,
-  "data": {
-    "results": [
-      {
-        "id": "550",
-        "title": "Inception",
-        "year": 2010,
-        "rating": 8.8
-      }
-    ]
-  }
+                <p><strong>Response:</strong></p>
+                <div class="code-block">{
+    "success": true,
+    "data": {
+        "results": [
+            {
+                "id": "550",
+                "title": "Inception",
+                "year": 2010,
+                "rating": 8.8
+            }
+        ]
+    }
 }</div>
-        </section>
-
-        <section>
-            <h2>Error Handling</h2>
-            <table>
-                <tr>
-                    <th>Status</th>
-                    <th>Meaning</th>
-                </tr>
-                <tr>
-                    <td>200</td>
-                    <td>Success</td>
-                </tr>
-                <tr>
-                    <td>400</td>
-                    <td>Bad request</td>
-                </tr>
-                <tr>
-                    <td>401</td>
-                    <td>Unauthorized</td>
-                </tr>
-                <tr>
-                    <td>500</td>
-                    <td>Server error</td>
-                </tr>
-            </table>
+            {% empty %}
+                Bu API uchun qo'llanma yozilmagan
+            {% endfor %}
         </section>
     </div>
 </body>

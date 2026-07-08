@@ -255,17 +255,20 @@
             </h1>
             <p class="api-count-note">There are over 400+ APIs for now</p>
         </section>
-
+        
         <section class="api-grid" aria-label="Available APIs">
             {% for api in apis %}
                 <article class="api-card">
-                    <h2 class="api-name">{{ api.title }}</h2>
-                    <p class="api-description">{{ api.desc }}</p>
+                    <h2 class="api-name">{{ api.name }}</h2>
+                    <p class="api-description">{{ api.description }}</p>
                     <br>
                     <div id="api-docs">
                         <a href="{% url 'apidocs' api.hidden_name %}">Qo'llanma</a>
                     </div>
                 </article>
+            {% empty %}
+                <span></span>
+                <span style="text-align: center;margin-right: 50px;font-size: larger;">APIlar mavjud emas</span>
             {% endfor %}
         </section>
     </main>

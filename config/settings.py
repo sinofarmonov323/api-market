@@ -37,7 +37,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'main'
+    'main',
+    "dj_control_room_base",
+    "dj_doom_panel",
+    "dj_control_room"
 ]
 
 MIDDLEWARE = [
@@ -116,3 +119,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+DJ_DOOM_PANEL_SETTINGS = {
+    "ALLOWED_GROUPS": [],
+    "REQUIRE_SUPERUSER": False,
+    "LOAD_DEFAULT_CSS": True,
+    "EXTRA_CSS": [],
+}
